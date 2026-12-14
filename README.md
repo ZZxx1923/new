@@ -1,3 +1,3 @@
 # Console Home - updates
 
-Latest: **1.9.0** - [download](update/1.9.0/Console-Home-1.9.0.zip)
+Latest: **1.10.0** - [download](update/1.10.0/Console-Home-1.10.0.zip)
