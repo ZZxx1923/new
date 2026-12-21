@@ -1,0 +1,1119 @@
+/* Console Home – styles injected into every Steam window.
+   Only selectors that exist in menus and the sign-in / account picker window. */
+
+/* ---------- Dropdown & context menus (right-click a game, Steam menu, account menu) ----------
+   PS5-style: a dark rounded panel, roomy rows, a white glowing ring on the row under the mouse or
+   keys, and the main action (Play / Install / Update …) as a white button instead of Steam's green bar.
+   Steam draws a menu either in its own small window (body.ContextMenuPopupBody) or inside the window
+   it belongs to (#popup_target). Steam renames its classes with updates, so these go by structure
+   and by the names that stay (contextMenuItem, the action names, the arrow icon). */
+body.ContextMenuPopupBody {
+    background: transparent !important;
+}
+/* Steam's grey square behind the panel */
+body.ContextMenuPopupBody > div > div,
+#popup_target div:has(> div > .contextMenuItem):not(:has(> .contextMenuItem)):not(.contextMenuSectionContent) {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+body.ContextMenuPopupBody > div > div > div,
+body.ContextMenuPopupBody [class*="contextMenuContents"],
+body.ContextMenuPopupBody ._2EstNjFIIZm_WUSKm5Wt7n,
+#popup_target div:has(> .contextMenuItem):not(.contextMenuSectionContent) {
+    background:
+        radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(180deg, rgba(var(--chx-deep, 47, 50, 54), 0.97) 0%, rgba(var(--chx-base, 26, 28, 30), 0.985) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
+    border-radius: 16px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    padding: 8px !important;
+    min-width: 230px !important;
+    transform-origin: 12% 0;
+    animation: chs-ps-menu 0.17s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* inside a window nothing clips it, so it gets a real drop shadow */
+#popup_target div:has(> .contextMenuItem):not(.contextMenuSectionContent) {
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem,
+body.ContextMenuPopupBody [role="menuitem"],
+body.ContextMenuPopupBody .MenuItem {
+    position: relative !important;
+    border-radius: 10px !important;
+    margin: 3px 0 !important;
+    padding: 11px 18px !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    background: transparent !important;
+    font-size: 14.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.2px !important;
+    line-height: 18px !important;
+    text-transform: none !important;
+    transition: background 0.14s, color 0.14s !important;
+    animation: chs-ps-item 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:nth-child(2) { animation-delay: 0.02s; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:nth-child(3) { animation-delay: 0.04s; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:nth-child(4) { animation-delay: 0.06s; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:nth-child(5) { animation-delay: 0.08s; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:nth-child(6) { animation-delay: 0.10s; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:nth-child(n+7) { animation-delay: 0.12s; }
+/* the row under the mouse / keys (or whose submenu is open) */
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:is(:hover, :focus, .active),
+body.ContextMenuPopupBody [role="menuitem"]:is(:hover, :focus),
+body.ContextMenuPopupBody .MenuItem:is(:hover, .active, [class*="Selected"]) {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    outline: none !important;
+}
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:hover *,
+body.ContextMenuPopupBody .MenuItem:hover * { color: #ffffff !important; }
+/* PS5 white ring with a soft breathing glow, on its own layer so the row's fade-in never replays */
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 16px 2px rgba(var(--ch-glow, 195, 201, 209), 0.45);
+    transition: opacity 0.14s;
+}
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:is(:hover, :focus, .active)::after {
+    opacity: 1;
+    animation: chs-ps-ring 1.8s ease-in-out infinite;
+}
+/* rows that can't be used right now, and ticked rows */
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem.disabled,
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem.disabled:hover {
+    color: rgba(255, 255, 255, 0.32) !important;
+    background: transparent !important;
+}
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem.disabled::after { display: none !important; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem.menuChecked { color: rgb(var(--ch-glow, 195, 201, 209)) !important; font-weight: 700 !important; }
+/* submenu arrows (Add to ›, Manage ›) */
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem svg { fill: rgba(255, 255, 255, 0.55) !important; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:hover svg { fill: #ffffff !important; }
+/* main action (Play / Install / Update …): white button, dark text, no green or blue bar */
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:is(.Play, .Launch, .Stream, .Connect, .PlayMusic, .Install, .Download, .Update, .PreLoad, .Resume, .Pause, .BorrowApp, .Stop, .Cancel, .PurchaseApp, .contextMenuPlayButton) {
+    background: #ffffff !important;
+    color: #111318 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    margin-bottom: 7px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:is(.Play, .Launch, .Stream, .Connect, .PlayMusic, .Install, .Download, .Update, .PreLoad, .Resume, .Pause, .BorrowApp, .Stop, .Cancel, .PurchaseApp, .contextMenuPlayButton):hover {
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem:is(.Play, .Launch, .Stream, .Connect, .PlayMusic, .Install, .Download, .Update, .PreLoad, .Resume, .Pause, .BorrowApp, .Stop, .Cancel, .PurchaseApp, .contextMenuPlayButton) :is(*, svg, path, polygon) {
+    color: #111318 !important;
+    fill: #111318 !important;
+}
+/* separators: one thin line */
+body.ContextMenuPopupBody hr,
+body.ContextMenuPopupBody [class*="ContextMenuSeparator"],
+:is(body.ContextMenuPopupBody, #popup_target) div:has(> .contextMenuItem) > div:not(.contextMenuItem):empty {
+    height: 1px !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 7px 10px !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+}
+body.ContextMenuPopupBody hr::before,
+body.ContextMenuPopupBody hr::after,
+:is(body.ContextMenuPopupBody, #popup_target) div:has(> .contextMenuItem) > div:not(.contextMenuItem):empty::before,
+:is(body.ContextMenuPopupBody, #popup_target) div:has(> .contextMenuItem) > div:not(.contextMenuItem):empty::after { display: none !important; }
+/* Friend menu while you're in a game: Steam puts the game's rows (Watch Game, Invite to Game …)
+   in a box of their own inside the menu. It stays part of the same panel, under a small game header. */
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuSectionContent {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    animation: none !important;
+}
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem.contextMenuGameTitle,
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuItem.contextMenuGameTitle:hover {
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.55) !important;
+    margin: 6px 0 2px !important;
+    padding: 9px 14px 5px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.4px !important;
+    cursor: default !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: 0 !important;
+}
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuGameTitle :is(.contextMenuGameName, .contextMenuGameItem) { color: rgba(255, 255, 255, 0.72) !important; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuGameTitle .contextMenuGameItem { display: flex !important; align-items: center !important; gap: 8px; max-width: 240px !important; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuGameTitle .contextMenuGameIcon { float: none !important; margin: 0 !important; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuGameTitle img.GameIcon { width: 20px; height: 20px; border-radius: 5px; display: block; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuGameOptions { background-color: transparent; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuGameOptions.contextMenuPlayButton { padding-inline-start: 14px !important; display: flex !important; align-items: center; }
+:is(body.ContextMenuPopupBody, #popup_target) .contextMenuPlayButton .SVGIcon_PlayInCircle { margin-inline-end: 8px !important; }
+@keyframes chs-ps-menu { from { opacity: 0; transform: scale(0.96) translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes chs-ps-item { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+@keyframes chs-ps-ring {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 12px 1px rgba(var(--ch-glow, 195, 201, 209), 0.35); }
+    50%      { box-shadow: 0 0 0 2px rgba(255, 255, 255, 1), 0 0 20px 3px rgba(var(--ch-glow, 195, 201, 209), 0.6); }
+}
+/* Account name + wallet line in the account menu */
+body.ContextMenuPopupBody ._11phBiBefcVQdzrnrezkKa,
+body.ContextMenuPopupBody .AccountName { color: rgb(var(--ch-glow, 195, 201, 209)) !important; font-weight: 700 !important; }
+body.ContextMenuPopupBody .WalletBalance { color: #ffd34d !important; }
+
+/* ---------- Sign-in / account picker window ("Who's playing?") ---------- */
+._1lh1eoT7GUVZHTWr7-Y2sI,              /* LoginBackground */
+._3MJTdOkAxu5hiJ565avrpz,              /* LoginAnimatedBackground */
+._3NH9aXAeVjt_j6_vKppevN {             /* LoginStaticBackground */
+    background: radial-gradient(90% 90% at 50% 40%, rgb(var(--chx-light, 152, 162, 175)) 0%, rgb(var(--chx-deep, 47, 50, 54)) 70%) !important;
+}
+/* hide only Steam's own background picture/video (direct children),
+   never the sign-in form inside it: the QR code is an image too */
+._3MJTdOkAxu5hiJ565avrpz > video,
+._3MJTdOkAxu5hiJ565avrpz > img,
+._3NH9aXAeVjt_j6_vKppevN > img { opacity: 0 !important; }
+/* QR code + Steam Guard code: always visible, above the stars, on white */
+._1lh1eoT7GUVZHTWr7-Y2sI canvas,
+._1lh1eoT7GUVZHTWr7-Y2sI img[src^="data:"],
+._1lh1eoT7GUVZHTWr7-Y2sI svg,
+._3MJTdOkAxu5hiJ565avrpz canvas,
+._3MJTdOkAxu5hiJ565avrpz img[src^="data:"],
+._3NH9aXAeVjt_j6_vKppevN canvas,
+._3NH9aXAeVjt_j6_vKppevN img[src^="data:"],
+._2dHxokJV61aMyZZHzoP_tA canvas,
+._2dHxokJV61aMyZZHzoP_tA img,
+._2dHxokJV61aMyZZHzoP_tA input {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+._2dHxokJV61aMyZZHzoP_tA canvas,
+._2dHxokJV61aMyZZHzoP_tA img[src^="data:"],
+._3NH9aXAeVjt_j6_vKppevN canvas,
+._3NH9aXAeVjt_j6_vKppevN img[src^="data:"] { background: #ffffff !important; }
+._2dHxokJV61aMyZZHzoP_tA input { color: #ffffff !important; }
+._3NH9aXAeVjt_j6_vKppevN > *:not(img) { position: relative; z-index: 2; }
+
+._2dHxokJV61aMyZZHzoP_tA,              /* LoginContainer */
+._3_1IllGNUlbwA3DDOFU6iS {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+._1K247zQ1_VKWvLhPUceiRB {             /* ChangeAccountButtons: the list of saved accounts */
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 26px !important;
+}
+._1ncuoSl3LkcuGwPGxY7hc3 {             /* ChangeAccountButton: one saved account */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 18px 14px !important;
+    min-width: 140px !important;
+    border-radius: 20px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 2px solid transparent !important;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+._1ncuoSl3LkcuGwPGxY7hc3:hover,
+._1ncuoSl3LkcuGwPGxY7hc3:focus,
+._1ncuoSl3LkcuGwPGxY7hc3.gpfocus {
+    transform: translateY(-6px) scale(1.04) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: #ffffff !important;
+    box-shadow: 0 0 30px rgba(var(--ch-glow, 195, 201, 209), 0.55) !important;
+}
+._1ncuoSl3LkcuGwPGxY7hc3 img,
+._1ncuoSl3LkcuGwPGxY7hc3 [class*="Avatar"] img {
+    width: 96px !important;
+    height: 96px !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8) !important;
+}
+._1ncuoSl3LkcuGwPGxY7hc3 ._2ntJ4yqgcDOJsO0uFi4DxF,
+._1ncuoSl3LkcuGwPGxY7hc3 ._2qJl5YZMvWHumiHVA-HjpY,
+._1ncuoSl3LkcuGwPGxY7hc3 ._2vGa9R21vKtCftqXaF-zlx {
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+._3h6sHYHa8EFm2_xoGiVAnh,              /* LoginButton */
+._3u1HeR7JRPiiuKIT78j2Cc {
+    border-radius: 999px !important;
+    background: #ffffff !important;
+    color: #0a1a3c !important;
+    font-weight: 800 !important;
+}
+
+/* =========================================================
+   Dialogs (Change account, confirmations, ...) – console style
+   ========================================================= */
+.FullModalOverlay .ModalOverlayBackground,
+.ModalOverlayContent.active { background: rgba(var(--chx-base, 26, 28, 30), 0.72) !important; backdrop-filter: blur(8px); }
+.ModalPosition_TopBar { display: none !important; }
+.ModalPosition_Content { border-radius: 24px !important; overflow: hidden !important; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65) !important; animation: chs-dialog-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes chs-dialog-in { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: none; } }
+.GenericDialogBase {
+    background: linear-gradient(180deg, rgb(var(--chx-soft, 130, 139, 150)) 0%, rgb(var(--chx-deep, 47, 50, 54)) 100%) !important;
+    border-radius: 24px !important;
+}
+.GenericDialogBase .DialogBody.Panel,
+.GenericDialogBase .Panel { background: transparent !important; background-image: none !important; box-shadow: none !important; }
+.ModalPosition_Dismiss .closeButton { border-radius: 50% !important; background: rgba(255, 255, 255, 0.1) !important; transition: background 0.2s; }
+.ModalPosition_Dismiss .closeButton:hover { background: rgba(255, 255, 255, 0.25) !important; }
+
+/* =========================================================
+   Change account – "Who's playing?"
+   ========================================================= */
+.CachedUsers { padding: 10px 0 4px !important; }
+.CachedUsers .Headers { width: 100% !important; text-align: center !important; margin-bottom: 18px !important; }
+.CachedUsers .Headers * { text-align: center !important; }
+.CachedUsers .Headers > :first-child { font-size: 30px !important; font-weight: 800 !important; color: #fff !important; letter-spacing: 0.3px; }
+.CachedUsers .Headers > :last-child { color: rgba(var(--chx-star, 228, 231, 234), 0.7) !important; }
+
+.CachedUsers .UserList {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 26px !important;
+    padding: 18px 10px 26px !important;
+    background: transparent !important;
+    background-image: none !important;
+    overflow: visible !important;
+    height: auto !important;
+}
+.CachedUsers .UserList > div { display: contents !important; }
+.CachedUsers .User {
+    width: 112px !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+.CachedUsers .User .Icon {
+    position: relative;
+    width: 100px !important;
+    height: 100px !important;
+    border-radius: 50% !important;
+    overflow: visible !important;
+    background: rgb(var(--chx-mid, 104, 111, 120)) !important;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25), 0 10px 26px rgba(0, 0, 0, 0.5) !important;
+    transition: box-shadow 0.25s ease, transform 0.25s ease !important;
+}
+.CachedUsers .User .Icon > img {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}
+.CachedUsers .User .Name,
+.CachedUsers .User .Persona {
+    opacity: 1 !important;
+    visibility: visible !important;
+    margin-top: 14px !important;
+    max-width: 112px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: rgba(235, 240, 255, 0.85) !important;
+    transition: color 0.2s !important;
+}
+.CachedUsers .User:hover,
+.CachedUsers .User:focus-within,
+.CachedUsers .User.gpfocus { transform: translateY(-8px) scale(1.06) !important; }
+.CachedUsers .User:hover .Icon,
+.CachedUsers .User:focus-within .Icon,
+.CachedUsers .User.gpfocus .Icon {
+    box-shadow: 0 0 0 4px #ffffff, 0 0 34px rgba(var(--ch-glow, 195, 201, 209), 0.75), 0 14px 30px rgba(0, 0, 0, 0.55) !important;
+}
+.CachedUsers .User:hover .Name,
+.CachedUsers .User:hover .Persona { color: #ffffff !important; }
+/* Small "..." menu button: only on hover, as a round badge */
+.CachedUsers .MoreMenuButton {
+    position: absolute !important;
+    right: -2px !important;
+    bottom: -2px !important;
+    width: 30px !important;
+    min-width: 0 !important;
+    height: 30px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    color: #0a1a3c !important;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.2s, transform 0.2s !important;
+}
+.CachedUsers .MoreMenuButton svg { fill: #0a1a3c !important; }
+.CachedUsers .User:hover .MoreMenuButton { opacity: 1; transform: none; }
+/* "Add account" (+) */
+.CachedUsers .User:not(.Existing) .Icon {
+    background: transparent !important;
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35) !important;
+    border: 2px dashed rgba(255, 255, 255, 0.25);
+}
+.CachedUsers .User:not(.Existing):hover .Icon { box-shadow: inset 0 0 0 3px #ffffff, 0 0 30px rgba(var(--ch-glow, 195, 201, 209), 0.6) !important; }
+.CachedUsers .Toggle,
+.CachedUsers .Toggle.Field {
+    justify-content: center !important;
+    background: transparent !important;
+    background-image: none !important;
+    margin: 0 auto !important;
+}
+
+/* =========================================================
+   Signing-in window ("Logging in…")
+   ========================================================= */
+._234vZnlQxRbmkpJ5Qq82Mc,
+._3qGiaQ1o1QqjBOCAIBVW2u {
+    position: relative;
+    padding-top: 110px !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    text-align: center !important;
+}
+._234vZnlQxRbmkpJ5Qq82Mc::before,
+._3qGiaQ1o1QqjBOCAIBVW2u::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 76px;
+    height: 76px;
+    margin-left: -38px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.15);
+    border-top-color: #ffffff;
+    box-shadow: 0 0 30px rgba(var(--ch-glow, 195, 201, 209), 0.45);
+    animation: chs-spin 1s linear infinite;
+}
+@keyframes chs-spin { to { transform: rotate(360deg); } }
+
+/* =========================================================
+   Menu polish (store dropdown, Steam menu …)
+   ========================================================= */
+/* Change account: tighter spacing, secondary line smaller */
+.CachedUsers .UserList { gap: 18px !important; padding-left: 0 !important; padding-right: 0 !important; }
+.CachedUsers .User { width: 104px !important; }
+.CachedUsers .User .Icon { width: 92px !important; height: 92px !important; }
+.CachedUsers .User .Name ~ * {
+    opacity: 1 !important;
+    visibility: visible !important;
+    margin-top: 3px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: rgba(var(--chx-star, 228, 231, 234), 0.5) !important;
+    max-width: 104px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+}
+
+/* =========================================================
+   v1.3 – Starry backdrop behind every dialog (console style)
+   ========================================================= */
+.ModalOverlayContent.active {
+    background:
+        radial-gradient(130% 90% at 50% -10%, rgba(var(--chx-light, 152, 162, 175), 0.95) 0%, rgba(var(--chx-mid, 104, 111, 120), 0.97) 45%, rgba(var(--chx-base, 26, 28, 30), 0.99) 100%) !important;
+    backdrop-filter: none !important;
+    overflow: hidden !important;
+}
+.ModalOverlayContent.active > .ModalPosition {
+    position: relative !important;
+    z-index: 2 !important;
+    /* soft drifting light, like a console home background */
+    background:
+        radial-gradient(38% 30% at 18% 78%, rgba(var(--ch-glow, 195, 201, 209), 0.22) 0%, transparent 70%),
+        radial-gradient(30% 26% at 82% 22%, rgba(var(--ch-glow, 195, 201, 209), 0.16) 0%, transparent 70%),
+        radial-gradient(26% 22% at 62% 90%, rgba(var(--ch-glow, 195, 201, 209), 0.12) 0%, transparent 70%) !important;
+    background-size: 160% 160% !important;
+    animation: chs-glow 16s ease-in-out infinite alternate;
+}
+@keyframes chs-glow {
+    from { background-position: 0% 0%, 100% 0%, 50% 100%; }
+    to   { background-position: 30% 20%, 70% 30%, 40% 70%; }
+}
+/* small stars: rise slowly */
+.ModalOverlayContent.active::before,
+.ModalOverlayContent.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: calc(100% + 420px);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform, opacity;
+}
+.ModalOverlayContent.active::before {
+    background-image:
+        radial-gradient(circle at 23px 41px,  rgba(255, 255, 255, 0.95) 0, rgba(255, 255, 255, 0.95) 1px, transparent 1.7px),
+        radial-gradient(circle at 97px 133px, rgba(var(--chx-star, 228, 231, 234), 0.85) 0, rgba(var(--chx-star, 228, 231, 234), 0.85) 1px, transparent 1.7px),
+        radial-gradient(circle at 161px 64px, rgba(255, 255, 255, 0.7)  0, rgba(255, 255, 255, 0.7)  0.8px, transparent 1.4px),
+        radial-gradient(circle at 211px 177px, rgba(var(--chx-star, 228, 231, 234), 0.9) 0, rgba(var(--chx-star, 228, 231, 234), 0.9) 1.2px, transparent 1.9px),
+        radial-gradient(circle at 54px 196px, rgba(255, 255, 255, 0.6)  0, rgba(255, 255, 255, 0.6)  0.8px, transparent 1.4px),
+        radial-gradient(circle at 131px 18px, rgba(var(--chx-star, 228, 231, 234), 0.8)  0, rgba(var(--chx-star, 228, 231, 234), 0.8)  1px, transparent 1.6px),
+        radial-gradient(circle at 189px 112px, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0.55) 0.7px, transparent 1.3px);
+    background-size: 240px 210px;
+    animation: chs-rise-a 48s linear infinite, chs-twinkle 4.5s ease-in-out infinite alternate;
+}
+/* bigger soft particles (bokeh): rise faster, glow */
+.ModalOverlayContent.active::after {
+    background-image:
+        radial-gradient(circle at 70px 300px, rgba(var(--ch-glow, 195, 201, 209), 0.55) 0, rgba(var(--ch-glow, 195, 201, 209), 0.0) 4px),
+        radial-gradient(circle at 330px 120px, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0.0) 3px),
+        radial-gradient(circle at 250px 380px, rgba(var(--ch-glow, 195, 201, 209), 0.5) 0, rgba(var(--ch-glow, 195, 201, 209), 0.0) 5px),
+        radial-gradient(circle at 440px 260px, rgba(var(--chx-star, 228, 231, 234), 0.4) 0, rgba(var(--chx-star, 228, 231, 234), 0.0) 3.5px),
+        radial-gradient(circle at 150px 60px, rgba(var(--ch-glow, 195, 201, 209), 0.45) 0, rgba(var(--ch-glow, 195, 201, 209), 0.0) 4.5px);
+    background-size: 520px 420px;
+    filter: blur(0.6px);
+    animation: chs-rise-b 26s linear infinite;
+}
+@keyframes chs-rise-a { from { transform: translateY(0); } to { transform: translateY(-420px); } }
+@keyframes chs-rise-b { from { transform: translateY(0); } to { transform: translateY(-420px); } }
+@keyframes chs-twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+
+/* Every Steam dialog: dark-blue glass instead of grey */
+.ModalPosition_Content > .DialogContent {
+    background: linear-gradient(180deg, rgba(var(--chx-soft, 130, 139, 150), 0.96) 0%, rgba(var(--chx-deep, 47, 50, 54), 0.97) 100%) !important;
+    border-radius: 24px !important;
+    box-shadow: inset 0 0 0 1px rgba(var(--ch-glow, 195, 201, 209), 0.16) !important;
+}
+
+/* =========================================================
+   v1.3 – Change account: one account at a time (carousel)
+   ========================================================= */
+.CachedUsers:has([data-ch-sw]) .Headers > :first-child { font-size: 0 !important; }
+.CachedUsers:has([data-ch-sw]) .Headers > :first-child::after {
+    content: "مين بيلعب؟";
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+}
+.CachedUsers:has([data-ch-sw]) .Headers > :last-child { font-size: 0 !important; }
+.CachedUsers:has([data-ch-sw]) .Headers > :last-child::after {
+    content: "اختر حسابك أو أضف حساب جديد";
+    font-size: 15px;
+    color: rgba(var(--chx-star, 228, 231, 234), 0.7);
+}
+.CachedUsers .UserList[data-ch-sw] {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 330px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+.CachedUsers .UserList[data-ch-sw] .User {
+    position: absolute !important;
+    top: 14px !important;
+    left: 50% !important;
+    width: 220px !important;
+    margin-left: -110px !important;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.6) !important;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s ease !important;
+}
+.CachedUsers .UserList[data-ch-sw] .User[data-ch-pos="0"] {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none !important;
+}
+.CachedUsers .UserList[data-ch-sw] .User[data-ch-pos="0"]:hover { transform: scale(1.04) !important; }
+.CachedUsers .UserList[data-ch-sw] .User[data-ch-pos="-1"],
+.CachedUsers .UserList[data-ch-sw] .User[data-ch-pos="-2"] { transform: translateX(-300px) scale(0.6) !important; }
+.CachedUsers .UserList[data-ch-sw] .User[data-ch-pos="1"],
+.CachedUsers .UserList[data-ch-sw] .User[data-ch-pos="2"] { transform: translateX(300px) scale(0.6) !important; }
+.CachedUsers .UserList[data-ch-sw] .User .Icon {
+    width: 168px !important;
+    height: 168px !important;
+    box-shadow: 0 0 0 4px #ffffff, 0 0 46px rgba(var(--ch-glow, 195, 201, 209), 0.7), 0 18px 40px rgba(0, 0, 0, 0.55) !important;
+    animation: chs-avatar-glow 2.6s ease-in-out infinite;
+}
+@keyframes chs-avatar-glow {
+    0%, 100% { box-shadow: 0 0 0 4px #ffffff, 0 0 34px rgba(var(--ch-glow, 195, 201, 209), 0.55), 0 18px 40px rgba(0, 0, 0, 0.55); }
+    50%      { box-shadow: 0 0 0 4px #ffffff, 0 0 60px rgba(var(--ch-glow, 195, 201, 209), 0.95), 0 18px 40px rgba(0, 0, 0, 0.55); }
+}
+.CachedUsers .UserList[data-ch-sw] .User .Name {
+    margin-top: 22px !important;
+    max-width: 220px !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+}
+.CachedUsers .UserList[data-ch-sw] .User .Name ~ * {
+    max-width: 220px !important;
+    font-size: 13px !important;
+}
+.CachedUsers .UserList[data-ch-sw] .User:not(.Existing) .Icon { border-width: 3px; }
+/* arrows, dots, hint */
+.ch-sw-arrow {
+    position: absolute;
+    top: 82px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    line-height: 1;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    z-index: 3;
+    transition: background 0.2s, opacity 0.2s, transform 0.2s;
+    user-select: none;
+}
+.ch-sw-arrow:hover { background: rgba(255, 255, 255, 0.25); transform: scale(1.08); }
+.ch-sw-prev { left: 40px; }
+.ch-sw-next { right: 40px; }
+.ch-sw-arrow.ch-off { opacity: 0.2; pointer-events: none; }
+.ch-sw-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 34px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    z-index: 3;
+}
+.ch-sw-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+.ch-sw-dot.ch-on { width: 26px; background: #ffffff; }
+.ch-sw-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(var(--chx-star, 228, 231, 234), 0.55);
+    direction: rtl;
+    z-index: 3;
+}
+
+/* =========================================================
+   v1.3 – Install dialog as a console-style bar at the bottom
+   ========================================================= */
+.ModalPosition:has(.InstallRequestModal) {
+    align-items: flex-end !important;
+    justify-content: center !important;
+}
+.ModalPosition_Content:has(.InstallRequestModal) {
+    width: min(1060px, calc(100% - 48px)) !important;
+    max-width: none !important;
+    margin: 0 auto 30px !important;
+    border-radius: 28px !important;
+    animation: chs-bar-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+@keyframes chs-bar-up { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+.InstallRequestModal {
+    position: relative;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: hidden;
+    border-radius: 28px !important;
+    background:
+        linear-gradient(90deg, rgba(var(--chx-deep, 47, 50, 54), 0.97) 0%, rgba(var(--chx-deep, 47, 50, 54), 0.9) 45%, rgba(var(--chx-deep, 47, 50, 54), 0.55) 100%),
+        var(--ch-art, none) center / cover no-repeat,
+        rgb(var(--chx-deep, 47, 50, 54)) !important;
+}
+.InstallRequestModal .DialogContent_InnerWidth {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 26px 34px 28px !important;
+    box-sizing: border-box;
+}
+.InstallRequestModal .DialogHeader {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    color: rgba(var(--chx-star, 228, 231, 234), 0.75) !important;
+    border: none !important;
+    margin-bottom: 10px !important;
+}
+.InstallRequestModal .DialogBody {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 250px !important;
+    column-gap: 34px !important;
+    align-items: center !important;
+}
+.InstallRequestModal .DialogBodyText { min-width: 0; }
+.InstallRequestModal .DialogFooter {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    align-self: center !important;
+}
+.InstallRequestModal .DialogFooter .DialogTwoColLayout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: 100% !important;
+    background: none !important;
+    background-image: none !important;
+}
+.InstallRequestModal .DialogFooter .DialogButton {
+    width: 100% !important;
+    max-width: none !important;
+    height: 54px !important;
+    margin: 0 !important;
+    border-radius: 999px !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s !important;
+}
+.InstallRequestModal .DialogFooter .DialogButton.Primary {
+    background: #ffffff !important;
+    color: #0a1a3c !important;
+    box-shadow: 0 8px 28px rgba(var(--ch-glow, 195, 201, 209), 0.45) !important;
+}
+.InstallRequestModal .DialogFooter .DialogButton.Primary:hover,
+.InstallRequestModal .DialogFooter .DialogButton.Primary.gpfocus { transform: translateY(-2px); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5), 0 10px 34px rgba(var(--ch-glow, 195, 201, 209), 0.7) !important; }
+.InstallRequestModal .DialogFooter .DialogButton.Secondary {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3) !important;
+}
+.InstallRequestModal .DialogFooter .DialogButton.Secondary:hover { background: rgba(255, 255, 255, 0.18) !important; }
+/* the game line: bigger art and title */
+.InstallRequestModal .AppsToInstall,
+.InstallRequestModal .AppToInstall { border: none !important; background: none !important; }
+.InstallRequestModal .AppToInstall {
+    display: flex !important;
+    align-items: center !important;
+    gap: 18px !important;
+    height: auto !important;
+    padding: 0 0 16px !important;
+}
+.InstallRequestModal .AppToInstall .LandscapeImage {
+    width: 196px !important;
+    height: 92px !important;
+    flex: none !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5) !important;
+}
+.InstallRequestModal .AppToInstall .LandscapeImage img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+.InstallRequestModal .AppName {
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.InstallRequestModal .AppToInstall .DiskSpace {
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    white-space: nowrap;
+}
+/* shortcuts: pill toggles */
+.InstallRequestModal .CreateShortcuts { display: flex !important; gap: 10px !important; flex-wrap: wrap; margin-bottom: 14px !important; }
+.InstallRequestModal .DialogCheckbox_Container {
+    padding: 6px 14px 6px 8px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    background-image: none !important;
+}
+.InstallRequestModal .DialogCheckbox { border-radius: 50% !important; background: rgba(255, 255, 255, 0.12) !important; }
+.InstallRequestModal .DialogCheckbox.Active { background: #ffffff !important; }
+.InstallRequestModal .DialogCheckbox.Active svg { color: #0a1a3c !important; fill: #0a1a3c !important; }
+/* install location */
+.InstallRequestModal .FolderSelector .Header { color: rgba(var(--chx-star, 228, 231, 234), 0.75) !important; }
+.InstallRequestModal .FolderOption {
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    transition: background 0.2s, box-shadow 0.2s !important;
+}
+.InstallRequestModal .FolderOption.Active {
+    background: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: inset 0 0 0 2px #ffffff !important;
+}
+.InstallRequestModal .FolderSettings { border-radius: 50% !important; }
+/* carousel polish: wider dialog, centered names, quieter second line */
+.ModalPosition_Content:has([data-ch-sw]) { width: 660px !important; max-width: calc(100vw - 40px) !important; }
+.CachedUsers:has([data-ch-sw]) { width: 100% !important; }
+.CachedUsers .UserList[data-ch-sw] .User {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+.CachedUsers .UserList[data-ch-sw] .User .Name,
+.CachedUsers .UserList[data-ch-sw] .User .Name ~ * {
+    width: 100% !important;
+    max-width: 220px !important;
+    align-self: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+}
+.CachedUsers .UserList[data-ch-sw] .User .Name ~ * {
+    margin-top: 4px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: rgba(var(--chx-star, 228, 231, 234), 0.55) !important;
+}
+.ch-sw-prev { left: 56px; }
+.ch-sw-next { right: 56px; }
+/* no square focus highlight behind the round avatar */
+.CachedUsers .UserList[data-ch-sw] .User::before,
+.CachedUsers .UserList[data-ch-sw] .User::after { content: none !important; display: none !important; }
+.CachedUsers .UserList[data-ch-sw] .User,
+.CachedUsers .UserList[data-ch-sw] .User.gpfocus,
+.CachedUsers .UserList[data-ch-sw] .User:focus { background: transparent !important; background-image: none !important; outline: none !important; box-shadow: none !important; }
+/* install bar fixes: dock at the bottom, fit width, show the game art */
+.ModalPosition:has(.InstallRequestModal) {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+}
+.InstallRequestModal .DialogContent_InnerWidth { width: auto !important; }
+.ModalPosition_Content > .DialogContent.InstallRequestModal {
+    background:
+        linear-gradient(90deg, rgba(var(--chx-deep, 47, 50, 54), 0.97) 0%, rgba(var(--chx-deep, 47, 50, 54), 0.9) 42%, rgba(var(--chx-deep, 47, 50, 54), 0.5) 100%),
+        var(--ch-art, none) center / cover no-repeat,
+        rgb(var(--chx-deep, 47, 50, 54)) !important;
+}
+.InstallRequestModal .AppToInstall .DiskSpace {
+    width: auto !important;
+    min-width: 0 !important;
+    flex: none !important;
+    text-align: center !important;
+}
+.InstallRequestModal { box-sizing: border-box !important; min-height: 0 !important; height: auto !important; }
+.InstallRequestModal .DialogContent_InnerWidth { min-height: 0 !important; height: auto !important; }
+.InstallRequestModal .NoticeInstallFolder:empty,
+.InstallRequestModal .NoticeInstallFolder:not(:has(*:not(:empty))) { display: none !important; }
+/* let the avatar glow breathe (clipping it drew a faint square) */
+.CachedUsers .UserList[data-ch-sw] { overflow: visible !important; }
+
+/* =========================================================
+   v1.4 – Install: full screen, everything in the middle
+   (overrides the bottom-bar version above)
+   ========================================================= */
+.ModalPosition:has(.InstallRequestModal) {
+    justify-content: center !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+}
+.ModalPosition_Content:has(.InstallRequestModal) {
+    position: fixed !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    animation: chs-hub-in 0.45s ease-out !important;
+}
+@keyframes chs-hub-in { from { opacity: 0; } to { opacity: 1; } }
+.ModalPosition_Content:has(.InstallRequestModal) .ModalPosition_Dismiss {
+    top: 22px !important;
+    right: 26px !important;
+    z-index: 5 !important;
+    transform: scale(1.5);
+}
+.ModalPosition_Content > .DialogContent.InstallRequestModal {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    background: transparent !important;   /* stars show through if a game has no art */
+}
+/* game art: fills the screen and slowly settles */
+.InstallRequestModal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--ch-art, none) center / cover no-repeat;
+    transform: scale(1.1);
+    animation: chs-hub-zoom 9s cubic-bezier(0.1, 0.6, 0.2, 1) forwards;
+}
+@keyframes chs-hub-zoom { to { transform: scale(1); } }
+/* darkening so the text in the middle is easy to read */
+.InstallRequestModal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        radial-gradient(60% 55% at 50% 50%, rgba(var(--chx-base, 26, 28, 30), 0.55) 0%, rgba(var(--chx-base, 26, 28, 30), 0.82) 65%, rgba(var(--chx-base, 26, 28, 30), 0.95) 100%),
+        linear-gradient(0deg, rgba(var(--chx-base, 26, 28, 30), 0.9) 0%, rgba(var(--chx-base, 26, 28, 30), 0) 40%);
+}
+.InstallRequestModal .DialogContent_InnerWidth {
+    position: relative !important;
+    z-index: 2 !important;
+    width: min(760px, calc(100% - 64px)) !important;
+    max-width: none !important;
+    padding: 0 !important;
+    text-align: center !important;
+    animation: chs-hub-content 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+}
+@keyframes chs-hub-content { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.InstallRequestModal .DialogHeader {
+    text-align: center !important;
+    font-size: 14px !important;
+    letter-spacing: 4px !important;
+    margin-bottom: 18px !important;
+}
+.InstallRequestModal .DialogBody {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 30px !important;
+}
+.InstallRequestModal .DialogBodyText {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+/* logo (from the theme script) above the game line */
+.InstallRequestModal[data-ch-has-logo] .AppsToInstall::before {
+    content: "";
+    display: block;
+    width: min(560px, 90%);
+    height: 180px;
+    margin: 0 auto 14px;
+    background: var(--ch-logo) center / contain no-repeat;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.75));
+}
+.InstallRequestModal .AppsToInstall { width: 100% !important; }
+.InstallRequestModal .AppToInstall {
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    padding: 0 0 24px !important;
+}
+.InstallRequestModal .AppToInstall .LandscapeImage { width: 320px !important; height: 150px !important; border-radius: 18px !important; }
+.InstallRequestModal[data-ch-has-logo] .AppToInstall .LandscapeImage { display: none !important; }
+.InstallRequestModal .AppName { font-size: 42px !important; text-align: center !important; max-width: 100%; }
+.InstallRequestModal[data-ch-has-logo] .AppName { font-size: 22px !important; font-weight: 700 !important; color: rgba(255, 255, 255, 0.85) !important; }
+.InstallRequestModal .CreateShortcuts { justify-content: center !important; }
+.InstallRequestModal .FolderSelector { width: 100% !important; max-width: 640px !important; margin: 0 auto !important; }
+.InstallRequestModal .DialogFooter { width: 100% !important; }
+.InstallRequestModal .DialogFooter .DialogTwoColLayout {
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 16px !important;
+}
+.InstallRequestModal .DialogFooter .DialogButton {
+    width: 260px !important;
+    height: 60px !important;
+    font-size: 20px !important;
+}
+/* full-screen install: keep the middle column narrow and the buttons compact */
+.InstallRequestModal .DialogContent_InnerWidth {
+    flex: 0 1 auto !important;
+    width: min(760px, calc(100vw - 64px)) !important;
+    max-width: min(760px, calc(100vw - 64px)) !important;
+}
+.InstallRequestModal .DialogFooter .DialogTwoColLayout { width: auto !important; }
+.InstallRequestModal .DialogFooter .DialogButton { flex: 0 0 260px !important; }
+.InstallRequestModal .DialogFooter { justify-content: center !important; }
+.InstallRequestModal .DialogFooter .DialogTwoColLayout { margin: 0 auto !important; }
+
+/* =========================================================
+   v1.5 – Change account: full page (no box), like the install page
+   ========================================================= */
+.ModalPosition_Content:has([data-ch-sw]) {
+    position: fixed !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    animation: chs-hub-in 0.45s ease-out !important;
+}
+.ModalPosition_Content:has([data-ch-sw]) > .DialogContent {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+.ModalPosition_Content:has([data-ch-sw]) .DialogContent_InnerWidth {
+    flex: 0 1 auto !important;
+    width: min(1000px, calc(100vw - 48px)) !important;
+    max-width: min(1000px, calc(100vw - 48px)) !important;
+    animation: chs-hub-content 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s both;
+}
+.ModalPosition_Content:has([data-ch-sw]) .ModalPosition_Dismiss {
+    top: 22px !important;
+    right: 26px !important;
+    z-index: 5 !important;
+    transform: scale(1.5);
+}
+.CachedUsers:has([data-ch-sw]) .Headers { margin-bottom: 26px !important; }
+.CachedUsers:has([data-ch-sw]) .Headers > :first-child::after { font-size: 48px; text-shadow: 0 6px 30px rgba(0, 0, 0, 0.5); }
+.CachedUsers:has([data-ch-sw]) .Headers > :last-child::after { font-size: 18px; }
+.CachedUsers .UserList[data-ch-sw] { height: 440px !important; }
+.CachedUsers .UserList[data-ch-sw] .User { top: 20px !important; width: 320px !important; margin-left: -160px !important; }
+.CachedUsers .UserList[data-ch-sw] .User .Icon { width: 236px !important; height: 236px !important; }
+.CachedUsers .UserList[data-ch-sw] .User .Name { font-size: 34px !important; max-width: 320px !important; margin-top: 28px !important; }
+.CachedUsers .UserList[data-ch-sw] .User .Name ~ * { font-size: 15px !important; max-width: 320px !important; }
+.CachedUsers .UserList[data-ch-sw] .User[data-ch-pos="-1"],
+.CachedUsers .UserList[data-ch-sw] .User[data-ch-pos="-2"] { transform: translateX(-460px) scale(0.6) !important; }
+.CachedUsers .UserList[data-ch-sw] .User[data-ch-pos="1"],
+.CachedUsers .UserList[data-ch-sw] .User[data-ch-pos="2"] { transform: translateX(460px) scale(0.6) !important; }
+.CachedUsers .UserList[data-ch-sw] .ch-sw-arrow { top: 112px; width: 66px; height: 66px; font-size: 44px; }
+.CachedUsers .UserList[data-ch-sw] .ch-sw-prev { left: 3%; }
+.CachedUsers .UserList[data-ch-sw] .ch-sw-next { right: 3%; }
+.CachedUsers .UserList[data-ch-sw] .ch-sw-dots { bottom: 46px; }
+.CachedUsers .UserList[data-ch-sw] .ch-sw-dot { width: 10px; height: 10px; }
+.CachedUsers .UserList[data-ch-sw] .ch-sw-dot.ch-on { width: 32px; }
+.CachedUsers .UserList[data-ch-sw] .ch-sw-hint { bottom: 12px; font-size: 14px; }
+
+/* =========================================================
+   v1.5 – "Logging in…" window: account picture inside a spinning ring,
+   drifting stars behind (Steam already has the picture, just hidden)
+   ========================================================= */
+._3rAIymq-pEYFB9bIdm-Aoz,                         /* LoadingStatus */
+.LoginStatusContainer .LoadingStatus { position: relative !important; }
+/* the ring: bigger, around the picture */
+._234vZnlQxRbmkpJ5Qq82Mc,
+._3qGiaQ1o1QqjBOCAIBVW2u { padding-top: 160px !important; }
+._234vZnlQxRbmkpJ5Qq82Mc::before,
+._3qGiaQ1o1QqjBOCAIBVW2u::before {
+    width: 136px !important;
+    height: 136px !important;
+    margin-left: -68px !important;
+    top: 0 !important;
+    border-width: 4px !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    border-top-color: var(--ch-accent, #ffffff) !important;
+    box-shadow: 0 0 34px rgba(var(--ch-glow, 195, 201, 209), 0.55) !important;
+}
+/* the picture: moved into the middle of the ring */
+._6Z2AOU-R-8aK7KZevey0W ._3YzgVE15q0lUY1uAwRQm1U,   /* UserContainer Avatar */
+.LoginStatusContainer .UserContainer .Avatar {
+    position: absolute !important;
+    top: 12px !important;
+    left: 50% !important;
+    width: 112px !important;
+    height: 112px !important;
+    margin-left: -56px !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    z-index: 2 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    animation: chs-login-avatar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+._6Z2AOU-R-8aK7KZevey0W ._3YzgVE15q0lUY1uAwRQm1U img,
+.LoginStatusContainer .UserContainer .Avatar img {
+    opacity: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+}
+@keyframes chs-login-avatar { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+/* the name under it, centred */
+._6Z2AOU-R-8aK7KZevey0W,
+.LoginStatusContainer .UserContainer { justify-content: center !important; width: auto !important; }
+._2tyxJwWA7FRwarLgRU2dWa,
+.LoginStatusContainer .UserContainer .PersonaName {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    margin: 0 !important;
+}
+/* drifting stars behind the sign-in window */
+._3NH9aXAeVjt_j6_vKppevN { overflow: hidden !important; }
+._3NH9aXAeVjt_j6_vKppevN::before,
+._3NH9aXAeVjt_j6_vKppevN::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: calc(100% + 420px);
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform, opacity;
+}
+._3NH9aXAeVjt_j6_vKppevN::before {
+    background-image:
+        radial-gradient(circle at 23px 41px,  rgba(255, 255, 255, 0.95) 0, rgba(255, 255, 255, 0.95) 1px, transparent 1.7px),
+        radial-gradient(circle at 97px 133px, rgba(var(--chx-star, 228, 231, 234), 0.85) 0, rgba(var(--chx-star, 228, 231, 234), 0.85) 1px, transparent 1.7px),
+        radial-gradient(circle at 161px 64px, rgba(255, 255, 255, 0.7) 0, rgba(255, 255, 255, 0.7) 0.8px, transparent 1.4px),
+        radial-gradient(circle at 211px 177px, rgba(var(--chx-star, 228, 231, 234), 0.9) 0, rgba(var(--chx-star, 228, 231, 234), 0.9) 1.2px, transparent 1.9px),
+        radial-gradient(circle at 131px 18px, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0.8) 1px, transparent 1.6px);
+    background-size: 240px 210px;
+    animation: chs-rise-a 48s linear infinite, chs-twinkle 4.5s ease-in-out infinite alternate;
+}
+._3NH9aXAeVjt_j6_vKppevN::after {
+    background-image:
+        radial-gradient(circle at 70px 300px, rgba(var(--ch-glow, 195, 201, 209), 0.55) 0, rgba(var(--ch-glow, 195, 201, 209), 0) 4px),
+        radial-gradient(circle at 330px 120px, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0) 3px),
+        radial-gradient(circle at 250px 380px, rgba(var(--ch-glow, 195, 201, 209), 0.5) 0, rgba(var(--ch-glow, 195, 201, 209), 0) 5px);
+    background-size: 520px 420px;
+    filter: blur(0.6px);
+    animation: chs-rise-b 26s linear infinite;
+}
